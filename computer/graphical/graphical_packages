@@ -15,6 +15,7 @@ qjackctl
 qt5-wayland
 qt6-wayland
 rofi
+rofi-calc
 swayidle
 swaylock
 ttf-ibmplex-mono-nerd

@@ -7,13 +7,14 @@ profiles=$(awk '$1 == "profile" && $2 != "{" { sub(/\{$/, "", $2); print $2 }' "
 
 [ -n "$profiles" ] || exit 1
 
-if [ "$1" = "--list" ]; then
+if [ "$1" = "--list" ] || [ -n "${ROFI_RETV:-}" ] && [ -z "$1" ]; then
     printf '%s\n' "$profiles"
     exit 0
 fi
 
 if [ -n "$1" ]; then
-    exec kanshictl switch "$1"
+    kanshictl switch "$1" >/dev/null 2>&1 &
+    exit 0
 fi
 
 selected=$(printf '%s\n' "$profiles" | rofi -dmenu -i -no-custom -p "display" \

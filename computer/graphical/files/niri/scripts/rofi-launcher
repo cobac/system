@@ -1,0 +1,22 @@
+#!/bin/sh
+
+SCRIPT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts"
+SRC="$SCRIPT_DIR/combi_calc_msg.c"
+SO="$SCRIPT_DIR/libcombi_calc_msg.so"
+
+if [ ! -f "$SO" ] || [ "$SRC" -nt "$SO" ]; then
+    gcc -shared -fPIC -O2 $(pkg-config --cflags glib-2.0 cairo) "$SRC" -o "$SO" 2>/dev/null
+fi
+
+if [ -f "$SO" ]; then
+    export LD_PRELOAD="$SO${LD_PRELOAD:+:$LD_PRELOAD}"
+fi
+
+exec rofi \
+    -show combi \
+    -modes "combi,drun,display:$SCRIPT_DIR/display-profile,calc" \
+    -combi-modes "drun,display,calc" \
+    -drun-match-fields "name" \
+    -sort \
+    -theme gruvbox-dark-hard \
+    "$@"

@@ -61,11 +61,8 @@
 ;; Remove trailing whitespace
 (add-hook 'before-save-hook #'delete-trailing-whitespace)
 
-(when-let* ((family (seq-find (lambda (f)
-                                (find-font (font-spec :family f)))
-                              '("BlexMono Nerd Font Mono" "Monospace"))))
-  (add-to-list 'default-frame-alist
-               (cons 'font (format "%s-14:weight=regular" family))))
+(add-to-list 'default-frame-alist
+             '(font . "BlexMono Nerd Font Mono-11:weight=medium"))
 
 (setq-default line-spacing 0.15)
 

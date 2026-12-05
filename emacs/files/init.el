@@ -397,7 +397,7 @@
 ;;     ;; force update evil keymaps after git-timemachine-mode loaded
 ;;     (add-hook 'git-timemachine-mode-hook #'evil-normalize-keymaps)))
 
-;; Vertico, Consult and company
+;; Vertico, Consult and completion
 (use-package vertico
   :straight t
   :init (vertico-mode)
@@ -1271,56 +1271,46 @@ https://blog.jmthornton.net/p/emacs-project-override"
         org-roam-ui-update-on-save t
         org-roam-ui-open-on-start nil))
 
-;; Company
-
-(use-package company
+(use-package corfu
   :straight t
-  :config (global-company-mode)
-  (setq company-idle-delay 0.2
-        company-minimum-prefix-length 2
-        company-selection-wrap-around t)
-  (setq default-company-backends
-        '(company-semantic
-          company-gtags
-          company-files
-          company-keywords
-          company-capf
-          company-yasnippet
-          company-abbrev
-          company-dabbrev
-          company-dabbrev-code)
-        company-backends (list default-company-backends))
+  :init (global-corfu-mode)
+  :custom
+  (corfu-cycle t)
+  (corfu-auto t)
+  (corfu-auto-delay 0.2)
+  (corfu-auto-prefix 2)
+  (corfu-preselect 'first)
+  :config
+  (corfu-history-mode)
+  (setq corfu-popupinfo-delay '(0.5 . 0.3))
+  (corfu-popupinfo-mode)
   (general-def
-    'company-active-map
-    "C-j"
-    'company-select-next
-    "C-k"
-    'company-select-previous
-    "C-s"
-    'company-search-candidates
-    "TAB"
-    'company-complete-selection
-    "<tab>"
-    'company-complete-selection
-    "C-l"
-    'company-complete-selection)
-  (general-unbind 'company-active-map
+    ;; override with predicates needed for C-k
+    :keymaps 'override
+    :states 'insert
+    :predicate '(and (bound-and-true-p corfu-mode)
+                     (bound-and-true-p completion-in-region-mode))
+    "C-j" 'corfu-next
+    "C-k" 'corfu-previous
+    "TAB" 'corfu-complete
+    "<tab>" 'corfu-complete
+    "C-l" 'corfu-complete)
+  (general-unbind 'corfu-map
     "RET"
     "<return>"))
 
-(use-package company-quickhelp
+(use-package cape
   :straight t
-  :after company
-  :config (company-quickhelp-mode))
+  :init
+  (add-hook 'completion-at-point-functions #'cape-file)
+  (add-hook 'completion-at-point-functions #'cape-keyword)
+  (add-hook 'completion-at-point-functions #'cape-dabbrev)
+  (add-hook 'completion-at-point-functions #'cape-abbrev))
 
-(use-package company-prescient
+(use-package corfu-prescient
   :straight t
-  :after company
-  :config (company-prescient-mode))
-
-(use-package company-box
-  :straight t
-  :hook (company-mode . company-box-mode))
+  :after corfu
+  :config (corfu-prescient-mode))
 
 ;; Indent
 (use-package aggressive-indent

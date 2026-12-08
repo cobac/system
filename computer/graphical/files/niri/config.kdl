@@ -299,7 +299,7 @@ prefer-no-csd
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
 // The path is formatted with strftime(3) to give you the screenshot date and time.
-screenshot-path "~/Downloads from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Downloads/screenshot_%Y-%m-%d %H-%M-%S.png"
 
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
@@ -338,6 +338,12 @@ window-rule {
     // - host Firefox (app-id is "firefox")
     // - Flatpak Firefox (app-id is "org.mozilla.firefox")
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Open the satty screenshot annotator as a floating window, not tiled.
+window-rule {
+    match app-id=r#"^org\.satty\.satty$"#
     open-floating true
 }
 
@@ -640,7 +646,8 @@ binds {
   // Mod+Space       { switch-layout "next"; }
   // Mod+Shift+Space { switch-layout "prev"; }
 
-  Mod+F2 { screenshot; }
+  // Ctrl+S saves to ~/Downloads.
+  Mod+F2 hotkey-overlay-title="screenshot" { spawn "sh" "-c" r#"geom=$(slurp -d -c eb4d4bff -w 3) || exit 0; [ -n "$geom" ] || exit 0; grim -g "$geom" -t ppm - | satty --filename - --early-exit=all --disable-notifications --output-filename "$HOME/Downloads/screenshot_%Y-%m-%d %H-%M-%S.png""#; }
   // Ctrl+Print { screenshot-screen; }
   // Alt+Print { screenshot-window; }
 

@@ -1,6 +1,7 @@
 alsa-firmware
 alsa-utils
 brightnessctl
+grim
 kanshi
 mesa
 network-manager-applet
@@ -16,12 +17,15 @@ qt5-wayland
 qt6-wayland
 rofi
 rofi-calc
+satty
+slurp
 swayidle
 swaylock
 ttf-ibmplex-mono-nerd
 vulkan-intel
 waybar
 wireplumber
+wl-clipboard
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
 xdg-utils

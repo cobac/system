@@ -683,7 +683,29 @@ targets."
 (use-package magit
   :straight t
   :after (evil transient)
+  :custom
+  (magit-diff-refine-hunk 'all)
+  (magit-diff-refine-ignore-whitespace t)
+  (magit-ediff-dwim-show-on-hunks t)
+  (magit-diff-fontify-hunk 'all)
+  (magit-diff-use-indicator-faces t)
   :config
+  (custom-set-faces
+   '(magit-diff-added ((t :foreground unspecified)))
+   '(magit-diff-removed ((t :foreground unspecified)))
+   '(magit-diff-added-highlight
+     ((t :foreground unspecified :background unspecified :weight unspecified
+         :inherit magit-diff-added)))
+   '(magit-diff-removed-highlight
+     ((t :foreground unspecified :background unspecified :weight unspecified
+         :inherit magit-diff-removed)))
+   ;; doom-themes' current-hunk backgrounds (see `doom-themes-base')
+   `(diff-refine-added
+     ((t :inverse-video nil :inherit nil
+         :background ,(doom-blend 'vc-added 'bg 0.2))))
+   `(diff-refine-removed
+     ((t :inverse-video nil :inherit nil
+         :background ,(doom-blend 'vc-deleted 'base3 0.2)))))
   (defun coba-magit-remote-ssh-url (read-url prompt &optional suggested-url)
     (when
         (and (equal prompt "Remote url")

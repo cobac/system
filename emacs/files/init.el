@@ -61,8 +61,10 @@
 ;; Remove trailing whitespace
 (add-hook 'before-save-hook #'delete-trailing-whitespace)
 
+;; I need better displays
 (add-to-list 'default-frame-alist
-             '(font . "BlexMono Nerd Font Mono-11:weight=medium"))
+             `(font . ,(format "BlexMono Nerd Font Mono-%d:weight=medium"
+                               (if (eq system-type 'darwin) 14 11))))
 
 (setq-default line-spacing 0.15)
 

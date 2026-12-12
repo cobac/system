@@ -74,19 +74,19 @@ bindsym $mod+s workspace S
 bindsym $mod+v workspace V
 bindsym $mod+w workspace W
 
-bindsym $mod+Ctrl+1 move container to workspace 1; workspace 1
-bindsym $mod+Ctrl+2 move container to workspace 2; workspace 2
-bindsym $mod+Ctrl+3 move container to workspace 3; workspace 3
-bindsym $mod+Ctrl+4 move container to workspace 4; workspace 4
-bindsym $mod+Ctrl+5 move container to workspace 5; workspace 5
-bindsym $mod+Ctrl+a move container to workspace A; workspace A
-bindsym $mod+Ctrl+c move container to workspace C; workspace C
-bindsym $mod+Ctrl+d move container to workspace D; workspace D
-bindsym $mod+Ctrl+e move container to workspace E; workspace E
-bindsym $mod+Ctrl+r move container to workspace R; workspace R
-bindsym $mod+Ctrl+s move container to workspace S; workspace S
-bindsym $mod+Ctrl+v move container to workspace V; workspace V
-bindsym $mod+Ctrl+w move container to workspace W; workspace W
+bindsym $mod+Ctrl+1 move container to workspace 1
+bindsym $mod+Ctrl+2 move container to workspace 2
+bindsym $mod+Ctrl+3 move container to workspace 3
+bindsym $mod+Ctrl+4 move container to workspace 4
+bindsym $mod+Ctrl+5 move container to workspace 5
+bindsym $mod+Ctrl+a move container to workspace A
+bindsym $mod+Ctrl+c move container to workspace C
+bindsym $mod+Ctrl+d move container to workspace D
+bindsym $mod+Ctrl+e move container to workspace E
+bindsym $mod+Ctrl+r move container to workspace R
+bindsym $mod+Ctrl+s move container to workspace S
+bindsym $mod+Ctrl+v move container to workspace V
+bindsym $mod+Ctrl+w move container to workspace W
 
 bindsym $mod+h focus left
 bindsym $mod+j focus down

@@ -123,6 +123,7 @@ mode "resize" {
     bindsym Return mode "default"
     bindsym Escape mode "default"
     bindsym $mod+t mode "default"
+    bindsym $mod+q mode "default"
 }
 bindsym $mod+t mode "resize"
 

@@ -154,13 +154,12 @@
   (shell-command
    "cp -r $HOME/.emacs.d/snippets $HOME/docs/repos/system/emacs/files/"))
 
-(defun coba-sync-niri ()
+(defun coba-sync-sway ()
+  "Deploy the Sway and Waybar configs and reload both."
   (interactive)
-  (shell-command
-   "cp ~/docs/repos/system/computer/graphical/files/niri/config.kdl ~/.config/niri")
-  (shell-command
-   "cp -r ~/docs/repos/system/computer/graphical/files/waybar/. ~/.config/waybar")
-  (shell-command "pkill -SIGUSR2 waybar"))
+  (let ((default-directory "~/docs/repos/system/computer/graphical/files/"))
+    (shell-command
+     "sway -C -c \"$PWD/sway/config\" && cp -r sway waybar ~/.config/ && swaymsg reload && pkill -SIGUSR2 -x waybar")))
 
                                         ; Packages
 
@@ -645,7 +644,7 @@ targets."
 (add-hook 'server-after-make-frame-hook
           (lambda ()
             (when (display-graphic-p)
-              (dolist (name '("WAYLAND_DISPLAY" "DISPLAY" "NIRI_SOCKET"
+              (dolist (name '("WAYLAND_DISPLAY" "DISPLAY" "SWAYSOCK"
                               "XDG_SESSION_TYPE" "XDG_CURRENT_DESKTOP"))
                 (when-let* ((value (getenv name (selected-frame))))
                   (setenv name value))))))

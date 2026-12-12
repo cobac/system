@@ -1,0 +1,138 @@
+set $mod Mod4
+set $scripts ~/.config/sway/scripts
+
+# Import the session environment into systemd and D-Bus on Arch.
+include /etc/sway/config.d/*
+
+input type:keyboard {
+    xkb_layout es
+    xkb_numlock enabled
+    repeat_delay 175
+    repeat_rate 67
+}
+
+input type:touchpad {
+    click_method clickfinger
+    pointer_accel 1
+    tap enabled
+}
+
+output * bg #1d2021 solid_color
+gaps inner 0
+gaps outer 0
+default_border pixel 2
+default_floating_border pixel 2
+smart_borders on
+focus_wrapping workspace
+focus_follows_mouse no
+floating_modifier $mod
+
+#                       border  background text    indicator child_border
+client.focused          #ebdbb2 #3c3836    #ebdbb2 #ebdbb2   #ebdbb2
+client.focused_inactive #655c54 #282828    #ebdbb2 #655c54   #655c54
+client.unfocused        #655c54 #1d2021    #928374 #655c54   #655c54
+client.urgent           #cc241d #cc241d    #ebdbb2 #cc241d   #cc241d
+
+for_window [app_id="firefox$" title="^Picture-in-Picture$"] floating enable, sticky enable
+for_window [app_id="^org\.satty\.satty$"] floating enable
+
+exec autotiling
+exec kanshi
+exec waybar
+exec nm-applet
+exec caffeine
+exec opencode service start
+exec swayidle -w
+
+bindsym $mod+Return exec kitty
+bindsym $mod+space exec emacsclient -nc
+bindsym $mod+f exec $scripts/rofi-launcher
+bindsym $mod+Shift+f exec rofi -show calc -modi calc -no-show-match -no-sort -theme gruvbox-dark-hard
+bindsym $mod+m exec $scripts/display-profile
+bindsym --locked $mod+Shift+m exec $scripts/audio-mono
+bindsym $mod+F2 exec geom=$(slurp -d -c eb4d4bff -w 3) && [ -n "$geom" ] && \
+    grim -g "$geom" -t ppm - | satty --filename - --early-exit=all --disable-notifications \
+    --output-filename "$HOME/Downloads/screenshot_%Y-%m-%d %H-%M-%S.png"
+bindsym $mod+x exec swaylock
+bindsym --no-repeat $mod+q kill
+bindsym $mod+g fullscreen toggle
+bindsym $mod+b floating toggle
+bindsym $mod+Shift+b focus mode_toggle
+bindsym $mod+n exec $scripts/next-output
+
+bindsym $mod+1 workspace 1
+bindsym $mod+2 workspace 2
+bindsym $mod+3 workspace 3
+bindsym $mod+4 workspace 4
+bindsym $mod+5 workspace 5
+bindsym $mod+a workspace A
+bindsym $mod+c workspace C
+bindsym $mod+d workspace D
+bindsym $mod+e workspace E
+bindsym $mod+r workspace R
+bindsym $mod+s workspace S
+bindsym $mod+v workspace V
+bindsym $mod+w workspace W
+
+bindsym $mod+Ctrl+1 move container to workspace 1; workspace 1
+bindsym $mod+Ctrl+2 move container to workspace 2; workspace 2
+bindsym $mod+Ctrl+3 move container to workspace 3; workspace 3
+bindsym $mod+Ctrl+4 move container to workspace 4; workspace 4
+bindsym $mod+Ctrl+5 move container to workspace 5; workspace 5
+bindsym $mod+Ctrl+a move container to workspace A; workspace A
+bindsym $mod+Ctrl+c move container to workspace C; workspace C
+bindsym $mod+Ctrl+d move container to workspace D; workspace D
+bindsym $mod+Ctrl+e move container to workspace E; workspace E
+bindsym $mod+Ctrl+r move container to workspace R; workspace R
+bindsym $mod+Ctrl+s move container to workspace S; workspace S
+bindsym $mod+Ctrl+v move container to workspace V; workspace V
+bindsym $mod+Ctrl+w move container to workspace W; workspace W
+
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Ctrl+h move left
+bindsym $mod+Ctrl+j move down
+bindsym $mod+Ctrl+k move up
+bindsym $mod+Ctrl+l move right
+bindsym $mod+Ctrl+Left move left
+bindsym $mod+Ctrl+Down move down
+bindsym $mod+Ctrl+Up move up
+bindsym $mod+Ctrl+Right move right
+
+bindsym $mod+Ctrl+Shift+h move container to output left
+bindsym $mod+Ctrl+Shift+j move container to output down
+bindsym $mod+Ctrl+Shift+k move container to output up
+bindsym $mod+Ctrl+Shift+l move container to output right
+bindsym $mod+Ctrl+Shift+Left move container to output left
+bindsym $mod+Ctrl+Shift+Down move container to output down
+bindsym $mod+Ctrl+Shift+Up move container to output up
+bindsym $mod+Ctrl+Shift+Right move container to output right
+
+mode "resize" {
+    bindsym h resize shrink width 5 ppt
+    bindsym j resize grow height 5 ppt
+    bindsym k resize shrink height 5 ppt
+    bindsym l resize grow width 5 ppt
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+t mode "default"
+}
+bindsym $mod+t mode "resize"
+
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 1.52587890625%+ -l 1.0
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 1.52587890625%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioStop exec playerctl stop
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86MonBrightnessUp exec brightnessctl --class=backlight set +10%
+bindsym --locked XF86MonBrightnessDown exec brightnessctl --class=backlight set 10%-

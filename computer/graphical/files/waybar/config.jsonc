@@ -8,7 +8,8 @@
     "reload_style_on_change": true,
     // Choose the order of the modules
     "modules-left": [
-        "niri/workspaces"
+        "sway/workspaces",
+        "sway/mode"
     ],
     "modules-center": [
     ],
@@ -25,44 +26,12 @@
         // "temperature",
         // "backlight",
         // "keyboard-state",
-        // "niri/language",
         "battery",
         "clock"
     ],
-    "niri/workspaces": {
-        "format": "{icon}",
-        "hide-empty": true,
-        "format-window-separator": " ",
-        "window-rewrite-default": "",
-        "window-rewrite": {
-            "app_id<firefox>": "",
-            "app_id<dolphin>": "",
-            "app_id<org.gnome.Nautilus>": "",
-            "app_id<thunar>": "",
-            "app_id<foot>": ""
-        },
-        "format-icons": {
-            "w_1": "1",
-            "w_2": "2",
-            "w_3": "3",
-            "w_4": "4",
-            "w_5": "5",
-            "w_w": "W",
-            "w_e": "E",
-            "w_r": "R",
-            "w_a": "A",
-            "w_s": "S",
-            "w_d": "D",
-            "w_c": "C",
-            "w_v": "V"
-        }
-    },
-    "niri/window": {
-        "format": "{title}",
-        "separate-outputs": true
-    },
-    "niri/language": {
-        "format": "{}"
+    "sway/workspaces": {
+        "alphabetical_sort": true,
+        "disable-scroll": true
     },
     "keyboard-state": {
         "numlock": true,
@@ -190,16 +159,16 @@
             "default": ["", "", ""]
         },
         "on-click": "pavucontrol",
-        "on-click-right": "$HOME/.config/niri/scripts/audio-mono"
+        "on-click-right": "$HOME/.config/sway/scripts/audio-mono"
     },
     // Only visible while mono audio is on; audio-mono sends SIGRTMIN+8 on toggle.
     "custom/mono": {
-        "exec": "$HOME/.config/niri/scripts/audio-mono waybar",
+        "exec": "$HOME/.config/sway/scripts/audio-mono waybar",
         "return-type": "json",
         "interval": 10,
         "signal": 8,
         "tooltip": false,
-        "on-click": "$HOME/.config/niri/scripts/audio-mono off"
+        "on-click": "$HOME/.config/sway/scripts/audio-mono off"
     },
     "custom/media": {
         "format": "{icon} {text}",

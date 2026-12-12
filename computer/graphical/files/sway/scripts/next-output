@@ -1,0 +1,7 @@
+#!/bin/sh
+# Cycle connected displays regardless of their physical arrangement.
+output=$(swaymsg -t get_outputs -r | jq -r '
+    map(select(.active)) | sort_by(.name) | select(length > 1)
+    | .[((map(.focused) | index(true)) + 1) % length].name
+')
+[ -n "$output" ] && exec swaymsg move workspace to output "$output"

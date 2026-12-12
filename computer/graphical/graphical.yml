@@ -3,33 +3,26 @@
     name: "{{ lookup('file', 'graphical_packages').splitlines() }}"
     state: latest
 
-- name: copy swaylock and swayidle configs
+- name: Copy Sway and desktop configs
   ansible.builtin.copy:
     src: files/{{ item }}
     dest: /home/coba/.config/
   with_items:
+    - sway
     - swaylock
     - swayidle
     - kanshi
+    - waybar
 
-- name: Copy niri config
-  ansible.builtin.copy:
-    src: files/niri
-    dest: /home/coba/.config/
-
-- name: Make niri scripts executable
+- name: Make Sway scripts executable
   ansible.builtin.file:
-    path: /home/coba/.config/niri/scripts/{{ item }}
+    path: /home/coba/.config/sway/scripts/{{ item }}
     mode: "0755"
   loop:
     - display-profile
     - audio-mono
+    - next-output
     - rofi-launcher
-
-- name: Copy waybar config
-  ansible.builtin.copy:
-    src: files/waybar
-    dest: /home/coba/.config/
 
 - name: set es keyboard
   ansible.builtin.command: localectl set-x11-keymap es

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-SCRIPT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts"
+SCRIPT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/sway/scripts"
 SRC="$SCRIPT_DIR/combi_calc_msg.c"
 SO="$SCRIPT_DIR/libcombi_calc_msg.so"
 

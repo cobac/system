@@ -1995,6 +1995,7 @@ keep the plain text so editing the prompt behaves as usual."
        (agent-shell--buffer-markdown-substring (min start end)
                                                (max start end)))))
   :init
+  (setenv "CODEX_PATH" "/usr/bin/codex")
   (setq agent-shell-markdown-table-zebra-stripe nil)
   :custom
   (agent-shell-agent-configs
@@ -2024,7 +2025,7 @@ keep the plain text so editing the prompt behaves as usual."
         (format-time-string "%F-%H-%M-%S-%6N.md")
         transcript-dir))))
   (agent-shell-anthropic-default-model-id "claude-opus-5-5")
-  (agent-shell-openai-default-model-id "gpt-6.2-sol")
+  (agent-shell-openai-default-model-id "gpt-6.3-astra")
   (agent-shell-opencode-default-config-options
    '(("model" . "opencode-go/deepseek-v4.1-flash")
      ("effort" . "high")

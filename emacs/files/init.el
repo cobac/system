@@ -710,6 +710,7 @@ targets."
    `(diff-refine-removed
      ((t :inverse-video nil :inherit nil
          :background ,(doom-blend 'vc-deleted 'base3 0.2)))))
+  (load "~/.emacs.d/lisp/magit-hacks.el")
   (defun coba-magit-remote-ssh-url (read-url prompt &optional suggested-url)
     (when
         (and (equal prompt "Remote url")

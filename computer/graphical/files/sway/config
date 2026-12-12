@@ -39,7 +39,8 @@ for_window [app_id="firefox$" title="^Picture-in-Picture$"] floating enable, sti
 for_window [app_id="^org\.satty\.satty$"] floating enable
 
 exec autotiling
-exec kanshi
+# sway resets outputs on reload, but kanshi didn't pick it up
+exec_always kanshictl reload || exec kanshi
 exec waybar
 exec nm-applet
 exec caffeine

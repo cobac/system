@@ -66,6 +66,7 @@ bindsym $mod+b floating toggle, border $border; \
     [con_id=__focused__ floating] resize set width 60 ppt height 70 ppt, move position center
 bindsym $mod+Shift+b focus mode_toggle
 bindsym $mod+n exec $scripts/next-output
+bindsym --no-repeat $mod+o exec pkill -x swayview || ~/docs/repos/swayview/target/release/swayview
 
 bindsym $mod+1 workspace 1
 bindsym $mod+2 workspace 2

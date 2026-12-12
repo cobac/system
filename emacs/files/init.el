@@ -1417,6 +1417,7 @@ https://blog.jmthornton.net/p/emacs-project-override"
                    (:typeCheckingMode "standard"
                                       :inlayHints (:variableTypes :json-false)))))
   (general-def
+    'eglot-mode-map
     :states
     '(normal motion)
     "gr" 'eglot-rename

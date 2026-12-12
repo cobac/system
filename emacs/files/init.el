@@ -1725,23 +1725,25 @@ https://blog.jmthornton.net/p/emacs-project-override"
 ;; Rust
 (use-package rustic
   :straight t
+  :init
+  (setq rustic-lsp-client 'eglot)
   :config
-  ;; uncomment for less flashiness
-  ;; (setq lsp-eldoc-hook nil)
-  ;; (setq lsp-enable-symbol-highlighting nil)
-  ;; (setq lsp-signature-auto-activate nil)
-  ;; comment to disable rustfmt on save
-  (setq rustic-format-on-save t)
-  (defun coba-rustic-autosave-mode-hook ()
-    "Enable auto-saving in rustic-mode buffers."
-    (when buffer-file-name
-      (setq-local compilation-ask-about-save nil)))
-  (add-hook 'rustic-mode-hook 'coba-rustic-autosave-mode-hook)
+  (setq rustic-format-trigger nil)
+  (add-hook 'eglot-managed-mode-hook
+            (lambda ()
+              (when (derived-mode-p 'rustic-mode)
+                (if (eglot-managed-p)
+                    (add-hook 'before-save-hook #'eglot-format-buffer nil t)
+                  (remove-hook 'before-save-hook #'eglot-format-buffer t)))))
+  (add-hook 'rustic-mode-hook
+            (lambda ()
+              (when buffer-file-name
+                (setq-local compilation-ask-about-save nil))))
   (evil-set-initial-state 'rustic-popup-mode 'emacs)
   (general-def
     'rustic-mode-map
     "C-c C-c s"
-    'lsp-rust-analyzer-status
+    'eglot-events-buffer
     "C-c C-c C-S-r"
     'rustic-cargo-comint-run
     "C-c C-c C-S-d"

@@ -38,7 +38,8 @@ client.urgent           #cc241d #cc241d    #ebdbb2 #cc241d   #cc241d
 
 for_window [floating] border $border
 for_window [app_id="firefox$" title="^Picture-in-Picture$"] floating enable, border $border, sticky enable
-for_window [app_id="^org\.satty\.satty$"] floating enable, border $border
+for_window [app_id="^(com[.]gabm[.])?satty$"] floating enable, border $border, \
+    resize set width 80 ppt height 80 ppt, move position center
 
 exec autotiling
 # sway resets outputs on reload, but kanshi didn't pick it up

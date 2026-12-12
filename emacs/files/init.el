@@ -154,12 +154,15 @@
   (shell-command
    "cp -r $HOME/.emacs.d/snippets $HOME/docs/repos/system/emacs/files/"))
 
-(defun coba-sync-sway ()
-  "Deploy the Sway and Waybar configs and reload both."
+(defun coba-sync-system ()
   (interactive)
   (let ((default-directory "~/docs/repos/system/computer/graphical/files/"))
     (shell-command
-     "sway -C -c \"$PWD/sway/config\" && cp -r sway waybar ~/.config/ && swaymsg reload && pkill -SIGUSR2 -x waybar")))
+     "set -e
+sway -C -c \"$PWD/sway/config\"
+cp -r sway swayidle waybar ~/.config/
+swaymsg reload
+pkill -SIGUSR2 -x waybar")))
 
                                         ; Packages
 

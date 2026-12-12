@@ -46,7 +46,7 @@ exec autotiling
 exec_always kanshictl reload || exec kanshi
 exec waybar
 exec nm-applet
-exec caffeine
+exec lungo
 exec opencode service start
 exec swayidle -w
 

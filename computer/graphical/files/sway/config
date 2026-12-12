@@ -20,8 +20,9 @@ input type:touchpad {
 output * bg #1d2021 solid_color
 gaps inner 0
 gaps outer 0
-default_border pixel 2
-default_floating_border pixel 2
+set $border pixel 2
+default_border $border
+default_floating_border $border
 smart_borders on
 focus_wrapping workspace
 focus_follows_mouse no
@@ -35,8 +36,9 @@ client.focused_inactive #655c54 #282828    #ebdbb2 #655c54   #655c54
 client.unfocused        #655c54 #1d2021    #928374 #655c54   #655c54
 client.urgent           #cc241d #cc241d    #ebdbb2 #cc241d   #cc241d
 
-for_window [app_id="firefox$" title="^Picture-in-Picture$"] floating enable, sticky enable
-for_window [app_id="^org\.satty\.satty$"] floating enable
+for_window [floating] border $border
+for_window [app_id="firefox$" title="^Picture-in-Picture$"] floating enable, border $border, sticky enable
+for_window [app_id="^org\.satty\.satty$"] floating enable, border $border
 
 exec autotiling
 # sway resets outputs on reload, but kanshi didn't pick it up
@@ -59,7 +61,8 @@ bindsym $mod+F2 exec geom=$(slurp -d -c eb4d4bff -w 3) && [ -n "$geom" ] && \
 bindsym $mod+x exec swaylock
 bindsym --no-repeat $mod+q kill
 bindsym $mod+g fullscreen toggle
-bindsym $mod+b floating toggle
+bindsym $mod+b floating toggle, border $border; \
+    [con_id=__focused__ floating] resize set width 60 ppt height 70 ppt, move position center
 bindsym $mod+Shift+b focus mode_toggle
 bindsym $mod+n exec $scripts/next-output
 

@@ -76,8 +76,7 @@ window#waybar {
 #cpu,
 #memory,
 #temperature,
-#backlight,
-#mode {
+#backlight {
     padding: 0 6px;
     color: @fg1;
     background: transparent;

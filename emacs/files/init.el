@@ -148,7 +148,7 @@
   (shell-command
    "cp $HOME/docs/repos/system/emacs/files/early-init.el $HOME/.emacs.d/")
   (shell-command
-   "cp -r $HOME/docs/repos/system/emacs/files/lisp/ $HOME/.emacs.d/")
+   "cp -r $HOME/docs/repos/system/emacs/files/lisp $HOME/.emacs.d/")
   (shell-command
    "cp -r $HOME/docs/repos/system/emacs/files/ox-templates $HOME/.emacs.d/")
   (shell-command

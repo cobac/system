@@ -706,10 +706,10 @@ targets."
    ;; doom-themes' current-hunk backgrounds (see `doom-themes-base')
    `(diff-refine-added
      ((t :inverse-video nil :inherit nil
-         :background ,(doom-blend 'vc-added 'bg 0.2))))
+         :background ,(doom-blend 'vc-added 'bg 0.6))))
    `(diff-refine-removed
      ((t :inverse-video nil :inherit nil
-         :background ,(doom-blend 'vc-deleted 'base3 0.2)))))
+         :background ,(doom-blend 'vc-deleted 'base3 0.6)))))
   (load "~/.emacs.d/lisp/magit-hacks.el")
   (defun coba-magit-remote-ssh-url (read-url prompt &optional suggested-url)
     (when

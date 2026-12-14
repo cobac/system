@@ -2139,6 +2139,34 @@ keep the plain text so editing the prompt behaves as usual."
   :after agent-shell
   :commands agent-recall-metadata-put
   :preface
+  (defun coba-agent-recall--recorded-workdir (file)
+    "Return the working directory recorded in transcript FILE.
+Unlike `agent-recall--read-working-directory', the path need not exist."
+    (when (file-exists-p file)
+      (with-temp-buffer
+        (insert-file-contents file nil 0 1000)
+        (goto-char (point-min))
+        (when (re-search-forward
+               (concat "^\\(?:"
+                       "\\*\\*Working Directory:\\*\\*[ \t]+\\(.+\\)"
+                       "\\|#\\+PROPERTY:[ \t]+Working_Directory[ \t]+\\(.+\\)"
+                       "\\|working_directory:[ \t]*\\(.+\\)"
+                       "\\)[ \t]*$")
+               nil t)
+          (string-trim
+           (string-trim (or (match-string 1)
+                            (match-string 2)
+                            (match-string 3)))
+           "[\"']" "[\"']")))))
+  (defun coba-agent-recall--recreate-tmp-workdir-advice (original file)
+    "Recreate a missing /tmp working directory before resuming FILE."
+    (or (funcall original file)
+        (when-let* ((dir (coba-agent-recall--recorded-workdir file))
+                    (dir (directory-file-name (expand-file-name dir)))
+                    ((string-prefix-p "/tmp/" dir)))
+          (make-directory dir t)
+          (message "Recreated missing working directory %s" dir)
+          dir)))
   (defun coba-agent-recall--resume (&optional project)
     "Browse recent sessions and resume one, optionally limited to PROJECT."
     (require 'agent-recall)
@@ -2169,6 +2197,8 @@ keep the plain text so editing the prompt behaves as usual."
   (agent-recall-browse-preview nil)
   (agent-recall-show-provider-icons t)
   :config
+  (advice-add 'agent-recall--read-working-directory :around
+              #'coba-agent-recall--recreate-tmp-workdir-advice)
   (add-hook 'agent-recall-restore-functions
             #'coba-agent-shell-restore-label))
 

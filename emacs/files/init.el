@@ -756,6 +756,10 @@ From https://www.reddit.com/r/emacs/comments/ja97xs"
     'magit-diff
     "d" '("D" "Diff to main" coba-magit-diff-to-main))
   (evil-set-initial-state 'magit-commit-message-section-map 'insert)
+  (add-hook 'magit-section-movement-hook
+            #'magit-status-maybe-update-revision-buffer)
+  (add-hook 'magit-mouse-set-point-hook
+            #'magit-status-maybe-update-revision-buffer)
   (magit-add-section-hook 'magit-status-sections-hook
                           'magit-insert-worktrees
                           'magit-insert-status-headers t))

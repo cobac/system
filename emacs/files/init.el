@@ -2009,6 +2009,7 @@ keep the plain text so editing the prompt behaves as usual."
   (setenv "CODEX_PATH" "/usr/bin/codex")
   (setq agent-shell-markdown-table-zebra-stripe nil)
   :custom
+  (agent-shell-activity-group-expand-by-default nil)
   (agent-shell-agent-configs
    (list #'agent-shell-anthropic-make-claude-code-config
          #'agent-shell-openai-make-codex-config
@@ -2039,7 +2040,7 @@ keep the plain text so editing the prompt behaves as usual."
   (agent-shell-openai-default-model-id "gpt-6.3-astra")
   (agent-shell-opencode-default-config-options
    '(("model" . "opencode-go/deepseek-v4.1-flash")
-     ("effort" . "high")
+     ("effort" . "default")
      ("mode" . "build")))
   :config
   (advice-add 'shell-maker-rename-buffer :around

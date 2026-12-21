@@ -762,7 +762,10 @@ From https://www.reddit.com/r/emacs/comments/ja97xs"
             #'magit-status-maybe-update-revision-buffer)
   (magit-add-section-hook 'magit-status-sections-hook
                           'magit-insert-worktrees
-                          'magit-insert-status-headers t))
+                          'magit-insert-status-headers t)
+  (put 'magit-status-mode 'magit-diff-default-arguments
+       '("--no-ext-diff" "--ignore-submodules=dirty"))
+  (remove-hook 'magit-status-headers-hook #'magit-insert-tags-header))
 
 ;; (use-package forge
 ;;   :straight t

@@ -2010,6 +2010,8 @@ keep the plain text so editing the prompt behaves as usual."
                                                (max start end)))))
   :init
   (setenv "CODEX_PATH" "/usr/bin/codex")
+  (when-let* ((claude (executable-find "claude")))
+    (setenv "CLAUDE_CODE_EXECUTABLE" claude))
   (setq agent-shell-markdown-table-zebra-stripe nil)
   :custom
   (agent-shell-activity-group-expand-by-default nil)
@@ -2039,7 +2041,7 @@ keep the plain text so editing the prompt behaves as usual."
        (expand-file-name
         (format-time-string "%F-%H-%M-%S-%6N.md")
         transcript-dir))))
-  (agent-shell-anthropic-default-model-id "claude-opus-5-5")
+  (agent-shell-anthropic-default-model-id "claude-opus-5-6")
   (agent-shell-openai-default-model-id "gpt-6.3-astra")
   (agent-shell-opencode-default-config-options
    '(("model" . "opencode-go/deepseek-v4.1-flash")

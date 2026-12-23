@@ -2009,7 +2009,8 @@ keep the plain text so editing the prompt behaves as usual."
        (agent-shell--buffer-markdown-substring (min start end)
                                                (max start end)))))
   :init
-  (setenv "CODEX_PATH" "/usr/bin/codex")
+  (when-let* ((codex (executable-find "codex")))
+    (setenv "CODEX_PATH" codex))
   (when-let* ((claude (executable-find "claude")))
     (setenv "CLAUDE_CODE_EXECUTABLE" claude))
   (setq agent-shell-markdown-table-zebra-stripe nil)

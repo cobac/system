@@ -440,6 +440,15 @@ pkill -SIGUSR2 -x waybar")))
 (use-package consult
   :straight t)
 
+(use-package consult-dir
+  :straight t
+  :general
+  (general-def
+    :keymaps 'vertico-map
+    :states '(insert normal motion)
+    :predicate 'minibuffer-completing-file-name
+    "C-f" #'consult-dir))
+
 (use-package marginalia
   :straight t
   :config (marginalia-mode))

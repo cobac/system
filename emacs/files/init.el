@@ -2089,7 +2089,6 @@ keep the plain text so editing the prompt behaves as usual."
     (interactive)
     (consult-buffer (list coba-consult-source-agent-shell-buffer)))
   (transient-define-prefix coba-agent-shell-menu ()
-    "Start or resume agent-shell sessions."
     [["Current buffer"
       ("s" "Claude" agent-shell-anthropic-start-claude-code)
       ("S" "Codex" agent-shell-openai-start-codex)
@@ -2125,7 +2124,16 @@ keep the plain text so editing the prompt behaves as usual."
       ("a" "All"
        (lambda ()
          (interactive)
-         (coba-agent-recall--resume)))]
+         (coba-agent-recall--resume)))
+      ("c" "Change directory"
+       (lambda ()
+         (interactive)
+         (let ((session-id (or (agent-shell-session-id)
+                               (user-error "Agent session is still initializing"))))
+           (cd (project-prompt-project-dir))
+           (agent-recall-metadata-put session-id 'emacs-directory default-directory)
+           (pwd)))
+       :if-derived agent-shell-mode)]
      ["Interact"
       ("p" "Send region" agent-shell-send-region-to)]])
   (coba-leader-def
@@ -2211,7 +2219,13 @@ Unlike `agent-recall--read-working-directory', the path need not exist."
   (advice-add 'agent-recall--read-working-directory :around
               #'coba-agent-recall--recreate-tmp-workdir-advice)
   (add-hook 'agent-recall-restore-functions
-            #'coba-agent-shell-restore-label))
+            #'coba-agent-shell-restore-label)
+  (add-hook 'agent-recall-restore-functions
+            (lambda (metadata shell-buffer)
+              (when-let* ((dir (alist-get 'emacs-directory metadata))
+                          ((file-accessible-directory-p dir)))
+                (with-current-buffer shell-buffer
+                  (cd dir))))))
 
 (when (not (eq system-type 'darwin))
   (load "~/.emacs.d/lisp/big_init.el"))

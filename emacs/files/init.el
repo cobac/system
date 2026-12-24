@@ -2217,13 +2217,14 @@ Unlike `agent-recall--read-working-directory', the path need not exist."
       (with-temp-buffer
         (insert-file-contents file nil 0 1000)
         (goto-char (point-min))
-        (when (re-search-forward
-               (concat "^\\(?:"
-                       "\\*\\*Working Directory:\\*\\*[ \t]+\\(.+\\)"
-                       "\\|#\\+PROPERTY:[ \t]+Working_Directory[ \t]+\\(.+\\)"
-                       "\\|working_directory:[ \t]*\\(.+\\)"
-                       "\\)[ \t]*$")
-               nil t)
+        (when
+            (re-search-forward
+             (concat "^\\(?:"
+                     "\\*\\*Working Directory:\\*\\*[ \t]+\\(.+\\)"
+                     "\\|#\\+PROPERTY:[ \t]+Working_Directory[ \t]+\\(.+\\)"
+                     "\\|working_directory:[ \t]*\\(.+\\)"
+                     "\\)[ \t]*$")
+             nil t)
           (string-trim
            (string-trim (or (match-string 1)
                             (match-string 2)

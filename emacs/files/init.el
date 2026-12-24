@@ -1968,6 +1968,40 @@ https://blog.jmthornton.net/p/emacs-project-override"
   ;; arch package installs it
   :mode ("\\.ly\\'" "\\.ily\\'"))
 
+(use-package mixed-pitch
+  :straight t
+  :after agent-shell
+  :custom
+  (mixed-pitch-variable-pitch-cursor nil)
+  (mixed-pitch-set-height t)
+  :config
+  (let ((serif-faces
+         '(agent-shell-input
+           agent-shell-markdown-bold
+           agent-shell-markdown-italic
+           agent-shell-markdown-strikethrough
+           agent-shell-markdown-link
+           agent-shell-markdown-blockquote
+           agent-shell-markdown-header-1
+           agent-shell-markdown-header-2
+           agent-shell-markdown-header-3
+           agent-shell-markdown-header-4
+           agent-shell-markdown-header-5
+           agent-shell-markdown-header-6
+           agent-shell-markdown-list-done
+           agent-shell-thought-body)))
+    (dolist (face (append
+                   '(comint-highlight-prompt)
+                   (seq-filter
+                    (lambda (face)
+                      (let ((name (symbol-name face)))
+                        (or (string-prefix-p "font-lock-" name)
+                            (and (string-prefix-p "agent-shell-" name)
+                                 (not (memq face serif-faces))))))
+                    (face-list))))
+      (add-to-list 'mixed-pitch-fixed-pitch-faces face)))
+  :hook (agent-shell-mode . mixed-pitch-mode))
+
 (use-package agent-shell
   :straight t
   :preface

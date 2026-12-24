@@ -75,7 +75,10 @@
 ;; Keep init.el clean
 (setq custom-file (expand-file-name "emacs-customize.el" user-emacs-directory))
 
-(set-face-attribute 'variable-pitch nil :family "IBM Plex Serif")
+(set-face-attribute 'variable-pitch nil
+                    :family "IBM Plex Serif"
+                    :weight 'regular
+                    :height 1.05)
 
 (setq shr-use-fonts nil)
 

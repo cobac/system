@@ -59,7 +59,7 @@ bindsym --locked $mod+Shift+m exec $scripts/audio-mono
 bindsym $mod+F2 exec geom=$(slurp -d -c eb4d4bff -w 3) && [ -n "$geom" ] && \
     grim -g "$geom" -t ppm - | satty --filename - --early-exit=all --disable-notifications \
     --output-filename "$HOME/Downloads/screenshot_%Y-%m-%d %H-%M-%S.png"
-bindsym $mod+x exec swaylock
+bindsym $mod+x exec sh -c 'swaylock; pkill -x kanshi; kanshi &'
 bindsym --no-repeat $mod+q kill
 bindsym $mod+g fullscreen toggle
 bindsym $mod+b floating toggle, border $border; \

@@ -650,6 +650,12 @@ targets."
   'evil-window-next
   "bs"
   'save-some-buffers
+  "by"
+  '(lambda ()
+     (interactive)
+     (let ((name (buffer-name)))
+       (kill-new name)
+       (message "%s" name)))
   "br"
   'rename-buffer)
 

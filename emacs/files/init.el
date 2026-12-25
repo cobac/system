@@ -1643,7 +1643,7 @@ https://blog.jmthornton.net/p/emacs-project-override"
 
 (defun coba-lookup-password (&rest keys)
   "Helper to get KEYS from emacsclient."
-  (when-let ((result (apply #'auth-source-search keys)))
+  (when-let* ((result (apply #'auth-source-search keys)))
     (funcall (plist-get (car result) :secret))))
 
 ;; Languages

@@ -2187,11 +2187,15 @@ Unlike `agent-recall--read-working-directory', the path need not exist."
                             (match-string 3)))
            "[\"']" "[\"']")))))
   (defun coba-agent-recall--recreate-tmp-workdir-advice (original file)
-    "Recreate a missing /tmp working directory before resuming FILE."
+    "Recreate a missing temporary working directory before resuming FILE."
     (or (funcall original file)
         (when-let* ((dir (coba-agent-recall--recorded-workdir file))
                     (dir (directory-file-name (expand-file-name dir)))
-                    ((string-prefix-p "/tmp/" dir)))
+                    ((or (string-prefix-p "/tmp/" dir)
+                         (and (string-prefix-p "temp-" (file-name-nondirectory dir))
+                              (not (file-remote-p dir))
+                              (file-equal-p (file-name-directory dir)
+                                            temporary-file-directory)))))
           (make-directory dir t)
           (message "Recreated missing working directory %s" dir)
           dir)))

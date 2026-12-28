@@ -2060,6 +2060,32 @@ keep the plain text so editing the prompt behaves as usual."
       (substring-no-properties
        (agent-shell--buffer-markdown-substring (min start end)
                                                (max start end)))))
+  (defun coba-agent-shell-change-directory ()
+    "Change the shell directory, keeping OpenCode sessions in sync."
+    (interactive)
+    (let* ((session-id (or (agent-shell-session-id)
+                           (user-error "Agent session is still initializing")))
+           (target-directory (project-prompt-project-dir))
+           (agent-config (agent-shell-get-config (current-buffer))))
+      (when (eq (map-elt agent-config :identifier) 'opencode)
+        (let ((opencode-directory
+               (directory-file-name (expand-file-name target-directory)))
+              (opencode-executable (car agent-shell-opencode-acp-command)))
+          (with-temp-buffer
+            (unless (eq (call-process opencode-executable nil t nil
+                                      "api" "post"
+                                      (format "/api/session/%s/move" session-id)
+                                      "--data"
+                                      (json-serialize
+                                       `((directory . ,opencode-directory))))
+                        0)
+              (error "Couldn't move OpenCode session %s to %s: %s"
+                     session-id opencode-directory
+                     (string-trim (buffer-string)))))))
+      (cd target-directory)
+      (agent-recall-metadata-put session-id 'emacs-directory default-directory)
+      (agent-shell--schedule-save-sessions)
+      (pwd)))
   :init
   (when-let* ((codex (executable-find "codex")))
     (setenv "CODEX_PATH" codex))
@@ -2178,14 +2204,7 @@ keep the plain text so editing the prompt behaves as usual."
        (lambda ()
          (interactive)
          (coba-agent-recall--resume)))
-      ("c" "Change directory"
-       (lambda ()
-         (interactive)
-         (let ((session-id (or (agent-shell-session-id)
-                               (user-error "Agent session is still initializing"))))
-           (cd (project-prompt-project-dir))
-           (agent-recall-metadata-put session-id 'emacs-directory default-directory)
-           (pwd)))
+      ("c" "Change directory" coba-agent-shell-change-directory
        :if-derived agent-shell-mode)]
      ["Interact"
       ("p" "Send region" agent-shell-send-region-to)]])

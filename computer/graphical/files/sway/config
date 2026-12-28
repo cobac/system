@@ -57,7 +57,7 @@ bindsym $mod+Shift+f exec rofi -show calc -modi calc -no-show-match -no-sort -th
 bindsym $mod+m exec $scripts/display-profile
 bindsym --locked $mod+Shift+m exec $scripts/audio-mono
 bindsym $mod+F2 exec geom=$(slurp -d -c eb4d4bff -w 3) && [ -n "$geom" ] && \
-    grim -g "$geom" -t ppm - | satty --filename - --early-exit=all --disable-notifications \
+    grim -g "$geom" -t ppm - | satty --filename - --copy-command wl-copy --early-exit=all --disable-notifications \
     --output-filename "$HOME/Downloads/screenshot_%Y-%m-%d %H-%M-%S.png"
 bindsym $mod+x exec sh -c 'swaylock; pkill -x kanshi; kanshi &'
 bindsym --no-repeat $mod+q kill

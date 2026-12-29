@@ -77,6 +77,15 @@
     '(lambda ()
        (interactive)
        (org-capture "nil" "f")))
+  (coba-local-leader-def 'mu4e-view-mode-map "," 'mu4e-view-detach)
+  (advice-add
+   'mu4e-view-detach
+   :after (lambda (&rest _)
+            (rename-buffer
+             (format "*mu4e: %s*"
+                     (or (mu4e-message-field mu4e--view-message :subject)
+                         "no subject"))
+             t)))
   (add-to-list 'auto-mode-alist '("\\.eml\\'" . org-mode))
   (add-to-list
    'mu4e-marks

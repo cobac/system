@@ -2101,6 +2101,7 @@ keep the plain text so editing the prompt behaves as usual."
   ;; don't prefill new shells with any file/buffer context
   (agent-shell-context-sources nil)
   (agent-shell-show-usage-at-turn-end nil)
+  (agent-shell-show-cost-indicator t)
   (agent-shell-header-style 'text)
   (agent-shell-chat-mode-enabled nil)
   (agent-shell-busy-submit-default-function

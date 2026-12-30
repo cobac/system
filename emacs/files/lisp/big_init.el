@@ -13,6 +13,7 @@
         mu4e-get-mail-command "/usr/bin/mbsync -a"
         mu4e-update-interval 120
         message-kill-buffer-on-exit t
+        message-fill-column nil
         mu4e-index-update-error-warning nil
         mu4e-attachment-dir "/home/coba/Downloads"
         send-mail-function 'smtpmail-send-it

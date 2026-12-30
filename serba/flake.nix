@@ -22,6 +22,16 @@
         };
       };
     };
+
+    # Only for the NixOS module, the package comes prebuilt from nixpkgs.
+    paseo = {
+      url = "github:getpaseo/paseo/v0.23.1";
+      inputs = {
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+      };
+    };
   };
 
   outputs =
@@ -37,6 +47,7 @@
             ./configuration.nix
             inputs.disko.nixosModules.disko
             inputs.home-manager.nixosModules.home-manager
+            inputs.paseo.nixosModules.paseo
           ];
         };
       };

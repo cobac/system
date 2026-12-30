@@ -25,6 +25,8 @@ in
     "flakes"
   ];
 
+  nixpkgs.config.allowUnfree = true;
+
   fileSystems.${volumeSyncthing} = {
     device = "/dev/disk/by-uuid/473f8415-6796-4a74-95bc-729879e562d2";
     fsType = "ext4";
@@ -105,6 +107,16 @@ in
 
   # Trust the tailnet as a whole instead of opening ports one by one.
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
+  services.paseo = {
+    enable = true;
+    package = pkgs.paseo;
+    user = "coba";
+    group = "users";
+    listenAddress = "0.0.0.0";
+    hostnames = [ "serba" ];
+    relay.enable = false;
+  };
 
   home-manager = {
     useGlobalPkgs = true;

@@ -8,6 +8,8 @@
     git
     ncdu
     opencode
+    claude-code
+    codex
   ];
 
   systemd.user.services.opencode = {

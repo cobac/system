@@ -21,7 +21,7 @@ It's designed to be called via [[https://docs.ansible.com/ansible/latest/cli/ans
   - the playbook path (=computer/local.yml=) is required, ~ansible-pull~ only looks for =local.yml= at the repo root by default
 
 *** TO-DO manually after installation
-- Generate ssh keys and edit =~/.ssh/config=
+- Enable SSH agent in ChiPass
 - Generate and populate =~/.authinfo.gpg=
   - root pass for tramp
   - personal email passwords

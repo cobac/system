@@ -40,6 +40,7 @@ for_window [floating] border $border
 for_window [app_id="firefox$" title="^Picture-in-Picture$"] floating enable, border $border, sticky enable
 for_window [app_id="^(com[.]gabm[.])?satty$"] floating enable, border $border, \
     resize set width 80 ppt height 80 ppt, move position center
+for_window [app_id="lxqt-openssh-askpass"] floating enable
 
 exec autotiling
 # sway resets outputs on reload, but kanshi didn't pick it up

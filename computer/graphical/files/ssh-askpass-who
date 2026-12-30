@@ -1,0 +1,71 @@
+#!/usr/bin/python3 -I
+"""Confirmation dialog for ssh-agent that shows who is asking.
+
+Lists the folder and parent commands of every process connected to the agent,
+then opens the normal dialog. Works on Linux and macOS.
+"""
+
+import os
+import re
+import subprocess
+import sys
+
+MAC = sys.platform == "darwin"
+MAC_DIALOG = """on run argv
+activate
+display dialog (item 1 of argv) buttons {"Deny", "Allow"} default button "Deny" cancel button "Deny"
+return "yes"
+end run"""
+
+
+def run(*command):
+    return subprocess.run(command, capture_output=True, text=True, timeout=5).stdout
+
+
+def agent_clients(agent):
+    if MAC:
+        # p: process, d: address of its socket, n->: address of the other end
+        pid, own, links = "", set(), []
+        for line in run("lsof", "-nP", "-U", "-Fpdn").splitlines():
+            if line.startswith("p"):
+                pid = line[1:]
+            elif line.startswith("d") and pid == agent:
+                own.add(line[1:])
+            elif line.startswith("n->"):
+                links.append((pid, line[3:]))
+        return {pid for pid, peer in links if peer in own}
+    # Columns 4 and 5: path and id of the socket, 7: id of the other end
+    rows = [line.split(None, 8) for line in run("ss", "-xpH").splitlines()]
+    peers = {row[7] for row in rows if row[4] == os.environ["SSH_AUTH_SOCK"]}
+    return {
+        pid for row in rows if row[5] in peers
+        for pid in re.findall(r"pid=(\d+)", row[-1])
+    }
+
+
+def describe(pid):
+    folder = run("lsof", "-a", "-d", "cwd", "-p", pid, "-Fn").split("\nn")[-1].strip()
+    lines = [f"Folder: {folder}"]
+    while pid not in ("0", "1"):
+        ppid, command = run("ps", "-ww", "-o", "ppid=,args=", "-p", pid).split(None, 1)
+        lines.append(f"{pid}  {command.strip()[:100]}")
+        pid = ppid
+    return "\n".join(lines)
+
+
+def main():
+    text = sys.argv[1]
+    try:
+        parent = str(os.getppid())
+        is_agent = "ssh-agent" in run("ps", "-o", "comm=", "-p", parent)
+        pids = agent_clients(parent) if is_agent else [parent]
+        who = "\n\n".join(describe(pid) for pid in sorted(pids))
+    except Exception:
+        who = ""
+    text = f"{who or 'Unknown program'}\n\n{text}"
+    if MAC:
+        os.execvp("osascript", ["osascript", "-e", MAC_DIALOG, text])
+    os.execvp("lxqt-openssh-askpass", ["lxqt-openssh-askpass", text])
+
+
+main()

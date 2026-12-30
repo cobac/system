@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Separate ssh-agent, so that only the agent gets the askpass variables.
+     It needs "force" because macOS doesn't set DISPLAY. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.ssh-agent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>export SSH_ASKPASS="$HOME/.local/bin/ssh-askpass-who" SSH_ASKPASS_REQUIRE=force; rm -f "$HOME/.ssh/agent.sock"; exec /usr/bin/ssh-agent -D -a "$HOME/.ssh/agent.sock"</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+</dict>
+</plist>

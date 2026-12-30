@@ -13,6 +13,13 @@
     - swayidle
     - kanshi
     - waybar
+    - environment.d
+
+- name: Install SSH confirmation dialog
+  ansible.builtin.copy:
+    src: files/ssh-askpass-who
+    dest: /home/coba/.local/bin/
+    mode: "0755"
 
 - name: Install custom icon overrides
   ansible.builtin.copy:

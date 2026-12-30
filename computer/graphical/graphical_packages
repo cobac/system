@@ -5,7 +5,9 @@ brightnessctl
 grim
 jq
 kanshi
+lsof
 lungo
+lxqt-openssh-askpass
 mesa
 network-manager-applet
 pavucontrol

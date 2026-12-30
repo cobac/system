@@ -84,29 +84,35 @@
         - {name: github.user, value: cobac}
         - {name: init.defaultbranch, value: main}
 
+    - name: Install ssh public key
+      ansible.builtin.copy:
+        src: files/coba.pub
+        dest: /home/coba/.ssh/
+
     - name: Configure ssh for github
       ansible.builtin.blockinfile:
         path: /home/coba/.ssh/config
         create: true
+        owner: coba
         block: |
           Host github.com
             Hostname ssh.github.com
             User git
             Port 443
-            IdentityFile ~/.ssh/coba
 
           Host *sr.ht
             PreferredAuthentications publickey
-            IdentityFile ~/.ssh/coba
 
           Host codeberg.org
             User git
-            IDentityFile ~/.ssh/coba
 
           # Host serba
           #   HostName [[IP]]
-          #   IdentityFile ~/.ssh/coba
           #   LocalForward 9090 127.0.0.1:8384
+
+          Host *
+            IdentitiesOnly yes
+            IdentityFile ~/.ssh/coba.pub
 
     - name: Activate clock synchronization
       ansible.builtin.systemd:
@@ -122,9 +128,9 @@
         name: "{{ lookup('file', 'packages').splitlines() }}"
         state: latest
 
-    - name: Activate syncthing
+    - name: Activate user services
       ansible.builtin.systemd:
-        name: syncthing
+        name: "{{ item }}"
         state: started
         enabled: true
         scope: user
@@ -134,6 +140,9 @@
       environment:
         # This is horrible hardcoded
         XDG_RUNTIME_DIR: "/run/user/1000"
+      loop:
+        - syncthing
+        - ssh-agent.socket
 
     - name: Aur stuff
       import_tasks: aur/aur.yml
